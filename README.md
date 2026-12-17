@@ -40,9 +40,9 @@ The **payment analytics & revenue intelligence market** is estimated at **$8–1
 
 ## 💻 Open-Source GitHub Projects
 
-*Sorted by GitHub stars (descending). Each badge links to the repo's stargazers page.*
+*Sorted by GitHub_Stars (descending). Each badge links to the repo's stargazers page.*
 
-| Project | Stars | Description | License | Best For |
+| Project | GitHub_Stars | Description | License | Best For |
 |---------|-------|-------------|---------|----------|
 | **[Talivia](https://github.com/talivia-group/talivia)** [![Stars](https://img.shields.io/github/stars/talivia-group/talivia?style=social)](https://github.com/talivia-group/talivia/stargazers) | ![Stars](https://img.shields.io/github/stars/talivia-group/talivia?style=flat-square&color=white) | MIT-licensed, **self-hosted revenue-first analytics** combining web analytics, **Session Replay**, website collaborators, shared analytics, import/export, and **customer revenue from Stripe, LemonSqueezy, Polar, Dodo, Yolfi, or Manual Payment API**. Retains subscription lifecycle, refunds, disputes, first/last-touch attribution. PostgreSQL + Node.js via Docker Compose. **Agent Kit** for Codex, Claude Code, ChatGPT, MCP clients. | MIT | Founders wanting self-hosted revenue analytics with payment attribution & no SaaS bill |
 | **[OpenMeter](https://github.com/openmeterio/openmeter)** [![Stars](https://img.shields.io/github/stars/openmeterio/openmeter?style=social)](https://github.com/openmeterio/openmeter/stargazers) | ![Stars](https://img.shields.io/github/stars/openmeterio/openmeter?style=flat-square&color=white) | **Metering & Billing for AI, API & DevOps** — collect/aggregate millions of usage events in real-time, enable usage-based billing. Cloud-native, Kafka-based, Prometheus-compatible. | Apache-2.0 | Teams building usage-based billing & metering for AI/API products |
@@ -80,7 +80,7 @@ The **payment analytics & revenue intelligence market** is estimated at **$8–1
 
 1. **Fork** the repo.
 2. Add/edit entries in `README.md` (follow existing format).
-3. Include: name, link, 1–2 sentence description, SaaS vs. open-source, pricing, free tier, company size (for SaaS), stars (for OSS).
+3. Include: name, link, 1–2 sentence description, SaaS vs. open-source, pricing, free tier, company size (for SaaS), GitHub_Stars (for OSS).
 4. Submit PR with a short explanation.
 
 ⭐ **Star the repo if you find it useful!**
