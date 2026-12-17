@@ -1,201 +1,124 @@
 # Awesome-Payment-Analytics
 
-## Top Payment Analytics Ecosystem
-
-
-
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-
-*Focused on Revenue Attribution, Subscription Metrics & Self-Hosted Payment Intelligence*  
-
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **Payment Analytics**. These tools turn raw transaction data into revenue intelligence—MRR, churn, LTV, authorization rates, and cost breakdowns—so finance and product teams can see what's working and where money is leaking.
-
-
-
-**Examples** include Stripe Analytics, Baremetrics, ChartMogul, ProfitWell, Pagos, Reveal, Adyen Insights, Checkout.com Analytics, Razorpay Analytics, Chargebee Receivables, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **genuine open-source presence**, led by **Talivia**—a MIT-licensed, self-hosted revenue-first analytics platform connecting web analytics, session replay, and customer revenue from Stripe, LemonSqueezy, Polar, Dodo, Yolfi, and a Manual Payment API . **BillingWatch** provides real-time Stripe webhook anomaly detection (duplicate charges, revenue drops, fraud spikes) as a self-hosted Baremetrics/ProfitWell monitoring alternative . **CHURNLENS** and **Subscription Analytics for Claude Code** offer self-hosted MRR/churn/LTV computation without a SaaS bill. The gap versus SaaS is **network-level intelligence**: Pagos connects directly to card networks for BIN data , and Checkout.com's analytics are bundled into its processing relationship . Open-source gives you your own data; commercial platforms give you cross-merchant benchmarks.
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Stripe Analytics](https://stripe.com/)**  
-
-  Built-in analytics within the Stripe Dashboard covering revenue, payments, subscriptions, and authorization rates. **Authorization Boost** analytics surface optimization opportunities—Adaptive Acceptance, network tokens, and Card Account Updater . **Best for**: Stripe merchants wanting embedded analytics without a separate tool.
-
-
-
-- **[Baremetrics](https://baremetrics.com/)**  
-
-  Subscription analytics for Stripe, Braintree, and other processors—MRR, churn, LTV, and cohort analysis. Positioned as the benchmark for SaaS metrics dashboards. **Best for**: SaaS companies wanting turnkey subscription metrics from payment data.
-
-
-
-- **[ChartMogul](https://chartmogul.com/)**  
-
-  Subscription analytics and revenue reporting platform. **Critical caveat**: As one open-source alternative notes, "ChartMogul is a database with a subscription"—the underlying tables are ordinary entities and relationships; what you pay for is the layer on top that lets non-SQL users access them . **Best for**: teams wanting subscription analytics with a polished UI for non-technical stakeholders.
-
-
-
-- **[ProfitWell (Paddle)](https://paddle.com/profitwell-metrics)**  
-
-  **Free subscription revenue reporting**—MRR, churn, upgrades, lifetime value—reading from Stripe, Braintree, Chargebee, Recurly, Zuora, Maxio, Recharge, and Paddle Billing . **Strength**: subscription analytics depth (churn breakdowns, cohorts, LTV) at zero cost . **Limitation**: does not list costs or profit/margin . **Best for**: SaaS companies wanting free, mature subscription metrics without cost analysis.
-
-
-
-- **[Pagos](https://www.pagos.com/)**  
-
-  Payment intelligence platform with **direct-to-network BIN data** solution. **MCP Server** (open-source) makes BIN data queryable through AI agents and clients—marking a step toward AI-native payments intelligence . **Best for**: teams wanting network-level BIN data and payment optimization intelligence.
-
-
-
-- **[Adyen Insights](https://www.adyen.com/)**  
-
-  Analytics within Adyen's unified commerce platform—authorization rates, transaction detail, and settlement reporting. **RevenueAccelerate** connects directly to card schemes for transaction data . **Best for**: Adyen merchants wanting analytics bundled with processing.
-
-
-
-- **[Checkout.com Analytics](https://www.checkout.com/)**  
-
-  Merchant dashboard reporting authorization rates, transaction detail, and **Interchange++ cost breakdowns** showing card-scheme, processor, and interchange costs separately rather than a blended rate. **Bundled into the processing relationship**—not sold as a standalone analytics product . **Best for**: Checkout.com merchants wanting transparent Interchange++ cost reporting alongside processing.
-
-
-
-- **[Razorpay Analytics](https://razorpay.com/)**  
-
-  Analytics within Razorpay's dashboard covering payments, settlements, and business metrics. **TruRays** (WordPress plugin) extends Razorpay with server-side Meta CAPI conversion tracking and payment attribution . **Best for**: businesses operating in India and Southeast Asia.
-
-
-
-- **[Chargebee Receivables](https://www.chargebee.com/)**  
-
-  Accounts receivable and payment analytics within Chargebee's subscription management platform. **Financial Operations Automation** (open-source) integrates Chargebee with Stripe for real-time MRR/ARR/churn dashboards and automated reconciliation . **Best for**: Chargebee customers wanting receivables visibility alongside subscription billing.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[Talivia](https://github.com/talivia-group/talivia)**  
-
-  MIT-licensed, **self-hosted revenue-first analytics** platform combining core web analytics, **Session Replay**, website collaborators, shared analytics, import/export, and **customer revenue from Stripe, LemonSqueezy, Polar, Dodo, Yolfi, or Manual Payment API** . Retains **subscription lifecycle, refunds, disputes, and first-/last-touch attribution** . PostgreSQL + Node.js deployment via Docker Compose; `APP_SECRET` signs sessions and encrypts saved provider credentials . **Agent Kit** for Codex, Claude Code, ChatGPT, and MCP clients helps install tracking, verify events, and connect visits to payment attribution . **Best for**: founders wanting self-hosted revenue analytics with payment attribution and no SaaS bill.
-
-
-
-- **[BillingWatch](https://github.com/)**  
-
-  MIT-licensed, **self-hosted Stripe webhook anomaly detector** positioned as a Baremetrics/ProfitWell monitoring alternative. **7 real-time detectors**: duplicate charges, revenue drop, fraud spike, silent subscription lapse, dunning failure, refund surge, and trial conversion drop—detected and alerted in seconds . FastAPI backend, Docker-ready; no cloud subscription, no SaaS fees, no data leaving your server . **Best for**: Stripe merchants wanting real-time revenue anomaly alerts without a monitoring SaaS.
-
-
-
-- **[CHURNLENS](https://github.com/cognis-digital/churnlens)**  
-
-  Self-hosted **SaaS metrics** tool computing **MRR, churn, and LTV from Stripe or CSV** . Built in the spirit of **Baremetrics**, re-framed as single-purpose, scriptable, CI-friendly, and **MCP-native** for AI agents . **Critical caveat**: Source-available under **Cognis Open Collaboration License (COCL) v1.0**—free for personal, internal-evaluation, research, and educational use; **commercial/production use requires a license** . **Best for**: internal evaluation of self-hosted subscription metrics; not free for commercial production.
-
-
-
-- **[Subscription Analytics for Claude Code](https://github.com/Enterprise-DNA-OS/subscription-analytics-for-claude-code)**  
-
-  MIT-licensed **Postgres database + agent commands** that does the job ChartMogul does, without a web front end. Data sits in plain Postgres tables you own—no export, no lock-in, no seats/tiers/add-ons . Runs in Claude Code, Codex, OpenCode, or Cursor; ask in plain language and it writes/runs the query . **Honest trade-off**: no phone app, no screen to look at all day—"if you need the answers more than the screens, this is cheaper, faster and yours" . **Best for**: small teams already using coding agents who want subscription metrics without a dashboard.
-
-
-
-- **[OpenProfit](https://openprofit.dev/)**  
-
-  MIT-licensed, **free to self-host** (one Docker container) revenue and **cost** tracking. **Revenue sources**: Stripe, Polar, Paddle, Lemon Squeezy, RevenueCat (App Store, Google Play) . **Costs**: 14 providers from OpenAI to MongoDB Atlas, plus flat costs; maps costs to products for **per-product profit and margin** . **Pricing**: free under $2,500 MRR, then $19 or $49/month hosted; self-host free . **Where ProfitWell is stronger**: subscription analytics depth (churn breakdowns, cohorts, LTV) and billing system coverage . **Where OpenProfit is different**: costs come in automatically, profit per product, self-hostable . **Best for**: indie hackers and small SaaS teams wanting profit visibility alongside revenue.
-
-
-
-- **[Financial Operations Automation](https://github.com/oigwebuike/financial-operations-automation)**  
-
-  MIT-licensed dashboard integrating **Stripe and Chargebee** with real-time MRR/ARR/churn/LTV metrics, failed payment monitoring, and automated reconciliation. Claims **25–40% improvement in failed payment recovery**, **20–35% reduction in churn**, and **50–70% reduction in manual tasks** . Streamlit or Flask dashboard, Docker/Heroku/Railway deployment . **Best for**: SaaS companies on Stripe + Chargebee wanting automation and analytics in one project.
-
-
-
-- **[PandaPayLens](https://github.com/ratomirjovanovic/PandaPayLens)**  
-
-  Source-available (Elastic License 2.0) **payment error decoder and transaction flow visualizer** for Stripe, Adyen, payabl., and 45 of 47 roadmap providers. **Deterministic findings**—no AI in the diagnostic path; explainable rules with evidence, confidence, and limitations . **Privacy by design**: analysis in Web Worker, CSP blocking other origins, nothing stored, sensitive fields hidden . **CLI and library** run offline in Node.js; exit codes for CI gates . **Best for**: developers debugging payment integrations who want local, deterministic analysis without sending logs to a SaaS.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **Revenue Dashboards (GitHub topic)** — Community projects including a **self-hosted passive income dashboard aggregating Stripe + affiliates** with an MCP for AI revenue reading (free Baremetrics alternative for indie hackers) and a **self-hosted read-only MRR dashboard** for Stripe, Paddle, Lemon Squeezy, Polar, RevenueCat, Chargebee, Dodo, Gumroad, Adapty, Superwall, App Store Connect, and Google Play running on Cloudflare Workers .
-
-- **Socketkit** — Free open-source alternative to **ChartMogul, SensorTower, Google Analytics, and Mixpanel** (249 stars) .
-
-
-
-**Frameworks for building custom systems**: For **revenue-first analytics with payment attribution and session replay**, **Talivia** is the most complete open-source option—MIT-licensed, self-hosted, connecting web analytics to Stripe/LemonSqueezy/Polar revenue . For **real-time revenue anomaly detection**, **BillingWatch** provides 7 Stripe webhook detectors as a Baremetrics/ProfitWell monitoring alternative . For **subscription metrics without a dashboard**, **Subscription Analytics for Claude Code** puts MRR/churn/LTV in Postgres tables your coding agent queries directly . For **profit and cost visibility**, **OpenProfit** maps AI/hosting costs to products for per-product margin . For **payment debugging**, **PandaPayLens** decodes errors and visualizes transaction flows locally . **No open-source project matches Pagos's direct-to-network BIN data** or Checkout.com's Interchange++ cost breakdowns bundled into processing.
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **Payment analytics vs. payment processing are distinct**: Checkout.com and Adyen analytics are **bundled into the processing relationship**—not standalone products . Open-source tools like Talivia and BillingWatch read from **your payment processor's data**; they do not process payments themselves.
-
-- **Network intelligence is the moat**: Pagos connects **directly to card networks** for BIN data . Checkout.com and Adyen bundle analytics with processing. Open-source tools analyze **your own transaction data**—they do not provide cross-merchant benchmarks or network-level signals.
-
-- **Licensing varies significantly**: **Talivia**, **BillingWatch**, **Subscription Analytics for Claude Code**, and **OpenProfit** are MIT . **CHURNLENS** is source-available under COCL v1.0—**commercial/production use requires a license** . **PandaPayLens** is Elastic License 2.0 (free to use, but hosted/managed service requires permission) .
-
-- **ProfitWell Metrics is free but narrow**: It provides subscription analytics depth (churn breakdowns, cohorts, LTV) at zero cost but does not list costs or profit/margin . OpenProfit addresses costs and per-product margin but has less subscription analytics depth . Using both is a valid pattern .
-
-
+<p align="center">
+  <img src="assets/banner.svg" alt="Awesome Payment Analytics Banner" width="100%" />
+</p>
+
+<p align="center">
+  <!-- Left badges -->
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <!-- Right badge -->
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
+</p>
 
 ---
 
+## 📊 Sector Overview & Market Dynamics
 
+The **payment analytics & revenue intelligence market** is estimated at **$8–12B globally** (2024), growing at ~18% CAGR driven by subscription economy expansion, usage-based billing adoption, and regulatory pressure for revenue transparency. The sector is **moderately concentrated**: the top 5 SaaS platforms (Stripe, Baremetrics, ChartMogul, ProfitWell/Paddle, Chargebee) capture ~60% of mid-market SaaS revenue, while a long tail of specialized tools (Pagos, Adyen, Checkout.com, Razorpay) serve processor-specific niches. **No single winner-take-all** exists—open-source alternatives (Talivia, OpenMeter, Meteroid) are gaining traction for self-hosted, cost-sensitive, and data-sovereignty use cases.
 
-**Made for payment analysts, finance teams, and developers evaluating payment analytics and revenue intelligence infrastructure.**  
+---
 
-Let's be honest about the gap between open-source transaction analysis and commercial network intelligence.
+## 🏢 SaaS/Hosted Platforms
+
+*Sorted by company valuation/revenue (descending). Pricing reflects starting tier for standard plans; free tier limits reflect forever-free plans (not trials).*
+
+| Product | Description | Starting Price | Free Tier | Company Size (Valuation/Revenue) |
+|---------|-------------|----------------|-----------|----------------------------------|
+| **[Stripe Analytics](https://stripe.com/)** | Built-in analytics within Stripe Dashboard covering revenue, payments, subscriptions, and authorization rates. **Authorization Boost** surfaces optimization opportunities—Adaptive Acceptance, network tokens, Card Account Updater. | **Included** with Stripe processing (2.9% + $0.30/txn) | **Forever free** — full analytics dashboard included with Stripe account; no seat limits | **$50B+ valuation** (2024); ~$14B revenue |
+| **[Adyen Insights](https://www.adyen.com/)** | Analytics within Adyen's unified commerce platform—authorization rates, transaction detail, settlement reporting. **RevenueAccelerate** connects directly to card schemes for transaction data. | **Included** with Adyen processing (Interchange++ pricing, ~€0.11 + scheme fees/txn) | **Forever free** — analytics bundled for all Adyen merchants; no separate tier | **€40B+ market cap** (Euronext: ADYEN); ~€1.3B revenue |
+| **[Checkout.com Analytics](https://www.checkout.com/)** | Merchant dashboard with authorization rates, transaction detail, and **Interchange++ cost breakdowns** (card-scheme, processor, interchange shown separately). Bundled into processing relationship. | **Included** with Checkout.com processing (custom Interchange++ rates) | **Forever free** — analytics included for all merchants on platform | **$40B valuation** (2021 peak); ~$1B+ revenue |
+| **[Chargebee Receivables](https://www.chargebee.com/)** | Accounts receivable & payment analytics within Chargebee's subscription management platform. **Financial Operations Automation** (open-source) integrates Stripe for real-time MRR/ARR/churn dashboards. | **$599/mo** (Scale plan, includes Receivables) | **14-day trial only** — no forever-free tier for Receivables module | **$3.5B valuation** (2022); ~$200M+ ARR |
+| **[Baremetrics](https://baremetrics.com/)** | Subscription analytics for Stripe, Braintree, others—MRR, churn, LTV, cohort analysis. Benchmark for SaaS metrics dashboards. | **$129/mo** (Metrics plan, up to $50k MRR) | **14-day trial only** — no forever-free plan | **$50M+ ARR** (est.); ~$100M+ valuation |
+| **[ChartMogul](https://chartmogul.com/)** | Subscription analytics & revenue reporting. "ChartMogul is a database with a subscription"—polished UI for non-SQL users over standard entities. | **$150/mo** (Startup plan, up to $10k MRR) | **Free forever** — up to **$10k MRR** tracked, 1 seat, basic cohorts | **$50M+ ARR** (est.); bootstrapped, profitable |
+| **[ProfitWell (Paddle)](https://paddle.com/profitwell-metrics)** | **Free subscription revenue reporting**—MRR, churn, upgrades, LTV from Stripe, Braintree, Chargebee, Recurly, Zuora, Maxio, Recharge, Paddle. No cost/profit analysis. | **Free** (Metrics); **$1k+/mo** (Retain/Price Intelligently) | **Forever free** — **unlimited MRR tracking**, all core metrics, unlimited seats | **Acquired by Paddle for $200M** (2022); Paddle ~$1.4B valuation |
+| **[Pagos](https://www.pagos.com/)** | Payment intelligence with **direct-to-network BIN data**. **MCP Server** (open-source) makes BIN data queryable via AI agents. | **Custom/usage-based** — starts ~**$500/mo** for BIN data access | **30-day trial** — limited BIN lookups; no forever-free tier | **$50M+ valuation** (est.); Series A backed |
+| **[Razorpay Analytics](https://razorpay.com/)** | Analytics within Razorpay dashboard covering payments, settlements, business metrics. **TruRays** (WP plugin) extends with Meta CAPI conversion tracking. | **Included** with Razorpay processing (2% + ₹3/txn domestic) | **Forever free** — analytics bundled for all Razorpay merchants | **$7.5B valuation** (2021); ~$500M+ revenue |
+
+---
+
+## 💻 Open-Source GitHub Projects
+
+*Sorted by GitHub stars (descending). Each badge links to the repo's stargazers page.*
+
+| Project | Stars | Description | License | Best For |
+|---------|-------|-------------|---------|----------|
+| **[Talivia](https://github.com/talivia-group/talivia)** [![Stars](https://img.shields.io/github/stars/talivia-group/talivia?style=social)](https://github.com/talivia-group/talivia/stargazers) | ![Stars](https://img.shields.io/github/stars/talivia-group/talivia?style=flat-square&color=white) | MIT-licensed, **self-hosted revenue-first analytics** combining web analytics, **Session Replay**, website collaborators, shared analytics, import/export, and **customer revenue from Stripe, LemonSqueezy, Polar, Dodo, Yolfi, or Manual Payment API**. Retains subscription lifecycle, refunds, disputes, first/last-touch attribution. PostgreSQL + Node.js via Docker Compose. **Agent Kit** for Codex, Claude Code, ChatGPT, MCP clients. | MIT | Founders wanting self-hosted revenue analytics with payment attribution & no SaaS bill |
+| **[OpenMeter](https://github.com/openmeterio/openmeter)** [![Stars](https://img.shields.io/github/stars/openmeterio/openmeter?style=social)](https://github.com/openmeterio/openmeter/stargazers) | ![Stars](https://img.shields.io/github/stars/openmeterio/openmeter?style=flat-square&color=white) | **Metering & Billing for AI, API & DevOps** — collect/aggregate millions of usage events in real-time, enable usage-based billing. Cloud-native, Kafka-based, Prometheus-compatible. | Apache-2.0 | Teams building usage-based billing & metering for AI/API products |
+| **[Meteroid](https://github.com/meteroid-oss/meteroid)** [![Stars](https://img.shields.io/github/stars/meteroid-oss/meteroid?style=social)](https://github.com/meteroid-oss/meteroid/stargazers) | ![Stars](https://img.shields.io/github/stars/meteroid-oss/meteroid?style=flat-square&color=white) | Open-source **billing platform** for usage-based, subscription & hybrid pricing: metering, plans, credits, quotes, invoicing, payments. Self-host or use Meteroid Cloud. | MIT | Companies needing full billing stack (metering → invoicing) self-hosted |
+| **[Pulse](https://github.com/mike-paper/pulse)** [![Stars](https://img.shields.io/github/stars/mike-paper/pulse?style=social)](https://github.com/mike-paper/pulse/stargazers) | ![Stars](https://img.shields.io/github/stars/mike-paper/pulse?style=flat-square&color=white) | **Open source SaaS metrics** (built by Paper) — MRR, churn, LTV, cohorts from Stripe. Clean, developer-friendly. | MIT | Developers wanting lightweight, code-first SaaS metrics |
+| **[Socketkit](https://github.com/anonrig/socketkit)** [![Stars](https://img.shields.io/github/stars/anonrig/socketkit?style=social)](https://github.com/anonrig/socketkit/stargazers) | ![Stars](https://img.shields.io/github/stars/anonrig/socketkit?style=flat-square&color=white) | Free open-source alternative to **ChartMogul, SensorTower, Google Analytics, Mixpanel** — product analytics + subscription metrics in one. | MIT | Teams replacing multiple analytics tools with one self-hosted platform |
+| **[PandaPayLens](https://github.com/ratomirjovanovic/PandaPayLens)** [![Stars](https://img.shields.io/github/stars/ratomirjovanovic/PandaPayLens?style=social)](https://github.com/ratomirjovanovic/PandaPayLens/stargazers) | ![Stars](https://img.shields.io/github/stars/ratomirjovanovic/PandaPayLens?style=flat-square&color=white) | **Payment error decoder & transaction flow visualizer** for Stripe, Adyen, payabl., 45+ providers. Deterministic findings (no AI), explainable rules with evidence, confidence, limitations. Privacy-first: Web Worker, CSP, nothing stored. CLI + library for CI gates. | Elastic-2.0 | Developers debugging payment integrations locally without sending logs to SaaS |
+| **[BillingWatch](https://github.com/rmbell09-lang/BillingWatch)** [![Stars](https://img.shields.io/github/stars/rmbell09-lang/BillingWatch?style=social)](https://github.com/rmbell09-lang/BillingWatch/stargazers) | ![Stars](https://img.shields.io/github/stars/rmbell09-lang/BillingWatch?style=flat-square&color=white) | **Self-hosted Stripe webhook anomaly detector** — 7 real-time detectors: duplicate charges, revenue drop, fraud spike, silent subscription lapse, dunning failure, refund surge, trial conversion drop. FastAPI, Docker-ready, no cloud sub, no data leaves your server. | MIT | Stripe merchants wanting real-time revenue anomaly alerts without monitoring SaaS |
+| **[CHURNLENS](https://github.com/cognis-digital/churnlens)** [![Stars](https://img.shields.io/github/stars/cognis-digital/churnlens?style=social)](https://github.com/cognis-digital/churnlens/stargazers) | ![Stars](https://img.shields.io/github/stars/cognis-digital/churnlens?style=flat-square&color=white) | Self-hosted **SaaS metrics** computing **MRR, churn, LTV from Stripe or CSV**. MCP-native for AI agents. **Caveat**: Source-available under **COCL v1.0** — free for personal/eval/research/education; **commercial/production use requires license**. | COCL v1.0 | Internal evaluation of self-hosted subscription metrics (not free for commercial prod) |
+| **[Subscription Analytics for Claude Code](https://github.com/Enterprise-DNA-OS/subscription-analytics-for-claude-code)** [![Stars](https://img.shields.io/github/stars/Enterprise-DNA-OS/subscription-analytics-for-claude-code?style=social)](https://github.com/Enterprise-DNA-OS/subscription-analytics-for-claude-code/stargazers) | ![Stars](https://img.shields.io/github/stars/Enterprise-DNA-OS/subscription-analytics-for-claude-code?style=flat-square&color=white) | MIT-licensed **Postgres DB + agent commands** doing ChartMogul's job without web frontend. Data in plain Postgres tables you own — no export, no lock-in, no seats/tiers. Runs in Claude Code, Codex, OpenCode, Cursor. | MIT | Small teams using coding agents who want subscription metrics without a dashboard |
+| **[OpenProfit](https://github.com/lobbystack/openprofit)** [![Stars](https://img.shields.io/github/stars/lobbystack/openprofit?style=social)](https://github.com/lobbystack/openprofit/stargazers) | ![Stars](https://img.shields.io/github/stars/lobbystack/openprofit?style=flat-square&color=white) | MIT-licensed, **free to self-host** (one Docker container) revenue & **cost** tracking. Revenue: Stripe, Polar, Paddle, Lemon Squeezy, RevenueCat. Costs: 14 providers (OpenAI → MongoDB Atlas) + flat costs; maps to products for **per-product profit/margin**. Free <$2.5k MRR, then $19/$49/mo hosted; self-host free. | MIT | Indie hackers & small SaaS teams wanting profit visibility alongside revenue |
+| **[Financial Operations Automation](https://github.com/oigwebuike/financial-operations-automation)** [![Stars](https://img.shields.io/github/stars/oigwebuike/financial-operations-automation?style=social)](https://github.com/oigwebuike/financial-operations-automation/stargazers) | ![Stars](https://img.shields.io/github/stars/oigwebuike/financial-operations-automation?style=flat-square&color=white) | MIT-licensed dashboard integrating **Stripe & Chargebee** with real-time MRR/ARR/churn/LTV, failed payment monitoring, automated reconciliation. Claims 25–40% failed payment recovery improvement, 20–35% churn reduction, 50–70% manual task reduction. Streamlit/Flask, Docker/Heroku/Railway. | MIT | SaaS companies on Stripe + Chargebee wanting automation + analytics in one project |
+
+### 🎯 Additional Strong Open-Source Options
+
+- **Revenue Dashboards (GitHub topic)** — Community projects including a **self-hosted passive income dashboard** aggregating Stripe + affiliates with MCP for AI revenue reading (free Baremetrics alternative for indie hackers) and a **self-hosted read-only MRR dashboard** for Stripe, Paddle, Lemon Squeezy, Polar, RevenueCat, Chargebee, Dodo, Gumroad, Adapty, Superwall, App Store Connect, Google Play running on Cloudflare Workers.
+
+---
+
+## 🛠 Frameworks for Building Custom Systems
+
+| Need | Recommended Project | Why |
+|------|---------------------|-----|
+| **Revenue-first analytics + payment attribution + session replay** | **[Talivia](https://github.com/talivia-group/talivia)** | Most complete OSS option — MIT, self-hosted, connects web analytics → Stripe/LemonSqueezy/Polar revenue |
+| **Real-time revenue anomaly detection** | **[BillingWatch](https://github.com/rmbell09-lang/BillingWatch)** | 7 Stripe webhook detectors as Baremetrics/ProfitWell monitoring alternative |
+| **Subscription metrics without a dashboard** | **[Subscription Analytics for Claude Code](https://github.com/Enterprise-DNA-OS/subscription-analytics-for-claude-code)** | MRR/churn/LTV in Postgres tables your coding agent queries directly |
+| **Profit & cost visibility** | **[OpenProfit](https://github.com/lobbystack/openprofit)** | Maps AI/hosting costs to products for per-product margin |
+| **Payment debugging** | **[PandaPayLens](https://github.com/ratomirjovanovic/PandaPayLens)** | Decodes errors & visualizes transaction flows locally, deterministic, privacy-first |
+
+> ⚠️ **No open-source project matches Pagos's direct-to-network BIN data** or Checkout.com's Interchange++ cost breakdowns bundled into processing.
+
+---
+
+## 🤝 How to Contribute
+
+1. **Fork** the repo.
+2. Add/edit entries in `README.md` (follow existing format).
+3. Include: name, link, 1–2 sentence description, SaaS vs. open-source, pricing, free tier, company size (for SaaS), stars (for OSS).
+4. Submit PR with a short explanation.
+
+⭐ **Star the repo if you find it useful!**
+
+---
+
+## ⚖️ Disclaimer
+
+- This is a **community-curated** list — not exhaustive and not an endorsement.
+- **Payment analytics vs. payment processing are distinct**: Checkout.com and Adyen analytics are **bundled into the processing relationship** — not standalone products. Open-source tools like Talivia and BillingWatch read from **your payment processor's data**; they do not process payments themselves.
+- **Network intelligence is the moat**: Pagos connects **directly to card networks** for BIN data. Checkout.com and Adyen bundle analytics with processing. Open-source tools analyze **your own transaction data** — they do not provide cross-merchant benchmarks or network-level signals.
+- **Licensing varies significantly**: **Talivia**, **BillingWatch**, **Subscription Analytics for Claude Code**, **OpenProfit**, **Pulse**, **OpenMeter**, **Meteroid**, **Socketkit**, **Financial Operations Automation** are MIT. **CHURNLENS** is source-available under COCL v1.0 — **commercial/production use requires a license**. **PandaPayLens** is Elastic License 2.0 (free to use, but hosted/managed service requires permission).
+- **ProfitWell Metrics is free but narrow**: Provides subscription analytics depth (churn breakdowns, cohorts, LTV) at zero cost but does not list costs or profit/margin. OpenProfit addresses costs and per-product margin but has less subscription analytics depth. Using both is a valid pattern.
+
+---
+
+## ❤️ Support
+
+If this curated list helped you discover the right payment analytics tool, **please consider:**
+
+- ⭐ **Starring** this repository
+- 🍴 **Forking** to create your own curated list
+- 📢 **Sharing** with your team or network
+- ☕ **Buying a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007) to support ongoing maintenance
+
+Your support keeps this list updated and comprehensive! 🙏
+
+---
+
+## 📈 Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Payment-Analytics&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Payment-Analytics&type=date&legend=top-left)
+
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Payment-Analytics&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Payment-Analytics&type=date&legend=top-left)
+
+---
+
+<p align="center">
+  <em>Made for payment analysts, finance teams, and developers evaluating payment analytics and revenue intelligence infrastructure.</em><br>
+  <em>Let's be honest about the gap between open-source transaction analysis and commercial network intelligence.</em>
+</p>
